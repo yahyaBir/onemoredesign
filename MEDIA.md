@@ -12,7 +12,7 @@
 
 Video seçimi `js/main.js` içindeki `matchMedia` ile yapılır. Ekran boyutu/yönü değişince kaynak güncellenir; aynı anda iki video indirilmez. Hareket azaltma tercihinde video yerine kapak gösterilir. Video görünümden çıktığında veya sekme arka plana geçtiğinde duraklatılır.
 
-Altı proje kartı: Ecopak, Robomation, Kuver Professional, Zeron Lock, Skyart ve Ecopak TRX. Kartlarda önce proje görseli gösterilir; aynı sessiz, döngüsel örnek video fareyle üzerine gelindiğinde veya klavyeyle odaklanıldığında oynar. Hareket azaltma tercihi açıkken görsel kalır. Her kart kendi `proje-*.html` detay sayfasına bağlıdır. Güncel bölümündeki Ecopak kartı yerel görsel kullanır. Henüz ilgili fotoğrafları sağlanmayan Hakkımızda ve diğer Güncel kartlarının mevcut görselleri korunmuştur.
+Altı ana sayfa proje kartı: Ecopak, Robomation, Kuver Professional, Zeron Lock, Skyart ve Ecopak TRX. Kartlarda önce kapak görseli görünür; masaüstünde hover/klavye odağında ilgili projenin detay fotoğrafları yumuşak crossfade, hafif zoom ve çapraz yatay hareketle döner. Dokunmatik cihazlarda görünür kartlar hareket eder. Hareket azaltma tercihinde statik kapak görseli korunur. Kareler `data-project-frames` içinde 640 px detay görsellerinden seçilir; `js/project-previews.js` sıralı oynatımı yönetir. Her kart kendi `proje-*.html` detay sayfasına bağlıdır. Güncel bölümündeki Ecopak kartı yerel görsel kullanır. Henüz ilgili fotoğrafları sağlanmayan Hakkımızda ve diğer Güncel kartlarının mevcut görselleri korunmuştur.
 
 `guncel.html`, ana sayfadaki Güncel kartlarının bağlandığı içerik sayfasıdır. Başlıklar mevcut site metinlerinden, içerik notları ürün tasarımı ve üretim yaklaşımından hazırlanmıştır; yeni şirket tarihleri veya doğrulanmamış başarı verileri eklenmemiştir.
 

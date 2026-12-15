@@ -152,6 +152,23 @@
     "section_prefix": "./index.html"
   },
   {
+    "out": "hizmetler.html",
+    "slug": "hizmetler",
+    "title": "Hizmetlerimiz — One More Design",
+    "description": "Ürün stratejisi, endüstriyel tasarım, ürün geliştirme, üretime geçiş, marka iletişimi ve görselleştirme hizmetlerimiz.",
+    "body_class": "inner-page services-page",
+    "data_project": "",
+    "styles": [
+      "style.css",
+      "pages.css"
+    ],
+    "scripts": [
+      "main.js"
+    ],
+    "home_href": "./index.html",
+    "section_prefix": "./index.html"
+  },
+  {
     "out": "hakkimizda.html",
     "slug": "hakkimizda",
     "title": "Hakkımızda — One More Design",

@@ -87,6 +87,12 @@ def main() -> int:
             if target and not target.exists():
                 errors.append(f"{page.name}: missing media {value}")
 
+        for frame_list in re.findall(r'data-project-frames="([^"]+)"', text):
+            for value in frame_list.split("|"):
+                target = local_path(page, value)
+                if target and not target.exists():
+                    errors.append(f"{page.name}: missing project preview frame {value}")
+
     media_config = (ROOT / "js/project-media.js")
     if media_config.exists():
         for value in set(re.findall(r'"(\./(?:images|videos)/[^"]+)"', media_config.read_text(encoding="utf-8"))):

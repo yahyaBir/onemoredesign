@@ -154,9 +154,9 @@
             });
         }
 
-        register('.projects__header,.references__header,.approach__header,.approach__footer,.about__header,.about__content,.current__header,.current__footer,.final-cta__inner', 'text');
-        register('.project-tile,.current-card,.about-approach__step', 'card', 95);
-        register('.projects-intro__eyebrow,.projects-intro h1,.projects-intro__bottom,.project-showcase__meta,.project-showcase__bottom,.detail-intro,.project-slider,.project-film,.project-story,.page-cta,.about-manifesto>.section-kicker,.about-manifesto__content,.about-founder__content,.about-approach__heading,.about-page-cta>*,.news-page-hero__eyebrow,.news-page-hero h1,.news-page-hero__bottom,.news-feature__content,.news-archive__heading,.news-entry__body,.news-page-cta>*,.contact-heading .section-kicker,.contact-heading h1,.contact-lead,.contact-aside,.contact-form-area,.footer__top>*,.footer__bottom', 'text', 65);
+        register('.projects__header,.references__header,.approach__header,.approach__footer,.about__header,.about__content,.studio-stats__heading,.about-page-intro,.about-philosophy__heading,.about-difference__heading,.about-studio__heading,.services-intro__statement,.services-working__heading,.services-projects__heading,.current__header,.current__footer,.final-cta__inner', 'text');
+        register('.project-tile,.current-card,.about-approach__step,.about-process__step,.services-working__options article,.studio-stat', 'card', 95);
+        register('.projects-intro__eyebrow,.projects-intro h1,.projects-intro__bottom,.project-showcase__meta,.project-showcase__bottom,.project-information__top,.project-information h1,.project-information__metadata,.project-information__summary,.detail-intro,.project-slider,.project-film,.project-story,.page-cta,.about-manifesto>.section-kicker,.about-manifesto__content,.about-founder__content,.about-approach__heading,.about-page-hero__content,.about-process__heading,.about-philosophy__copy,.about-difference__copy,.about-studio__copy,.about-page-cta>*,.services-page-hero__meta,.services-page-hero__content,.services-intro__copy,.services-detail__heading,.services-detail__body,.services-working__note,.services-projects__heading>*,.services-page-cta>*,.news-page-hero__eyebrow,.news-page-hero h1,.news-page-hero__bottom,.news-feature__content,.news-archive__heading,.news-entry__body,.news-page-cta>*,.contact-heading .section-kicker,.contact-heading h1,.contact-lead,.contact-aside,.contact-form-area,.footer__top>*,.footer__bottom', 'text', 65);
         register('.about-founder__portrait,.about__media,.news-feature__media,.news-entry__media,.media-frame', 'image', 45);
 
         document.querySelectorAll('main img[loading="lazy"]').forEach((image) => {
@@ -198,6 +198,60 @@
     }
 
     initScrollReveals();
+
+    /* Count-up stats in the homepage About section. */
+    function initMetricCounters() {
+        const counters = [...document.querySelectorAll('[data-count-up]')];
+        if (!counters.length) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const targets = new Map(counters.map((counter) => [counter, Number(counter.dataset.countUp) || 0]));
+
+        function showFinalValues() {
+            counters.forEach((counter) => {
+                counter.textContent = targets.get(counter).toLocaleString('tr-TR');
+            });
+        }
+
+        if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+            showFinalValues();
+            return;
+        }
+
+        function animateCounter(counter, target) {
+            const duration = 1600;
+            const startedAt = performance.now();
+
+            function tick(now) {
+                const progress = Math.min((now - startedAt) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 4);
+                counter.textContent = Math.round(target * eased).toLocaleString('tr-TR');
+                if (progress < 1) requestAnimationFrame(tick);
+                else counter.textContent = target.toLocaleString('tr-TR');
+            }
+
+            counter.textContent = '0';
+            requestAnimationFrame(tick);
+        }
+
+        const observer = new IntersectionObserver((entries, instance) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                animateCounter(entry.target, targets.get(entry.target));
+                instance.unobserve(entry.target);
+            });
+        }, { threshold: 0.55 });
+
+        counters.forEach((counter) => observer.observe(counter));
+        window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+        onMediaChange(reducedMotion, (event) => {
+            if (!event.matches) return;
+            observer.disconnect();
+            showFinalValues();
+        });
+    }
+
+    initMetricCounters();
 
     /* =========================================
        MOBILE MENU
