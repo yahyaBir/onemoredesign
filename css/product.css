@@ -1,0 +1,58 @@
+/* Product pages: image-led layout. Gallery photos keep their own aspect ratio (no cropping);
+   photos in one row share a height because each figure grows in proportion to its ratio. */
+
+.product-page { --pd-gap: clamp(10px, 1.1vw, 18px); --pd-max: 1760px; background: var(--color-paper-warm); }
+
+/* Title band */
+.pd-head { padding-top: clamp(130px, 16vh, 176px); padding-bottom: clamp(34px, 4vw, 56px); }
+.pd-head__top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-top: 16px; border-top: 1px solid var(--color-line-ink); color: var(--color-muted); font-family: var(--font-display); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.pd-head__top span:last-child { margin-left: auto; color: var(--color-ink-soft); font-size: clamp(16px, 1.6vw, 22px); letter-spacing: 0; }
+.pd-head h1 { max-width: 1500px; margin: clamp(30px, 4vw, 56px) 0 0; font-family: var(--font-display); font-size: var(--inner-hero-title-size); font-weight: 600; line-height: .9; letter-spacing: -.075em; overflow-wrap: anywhere; }
+
+/* Hero: the one cropped image, filling the first screen */
+.pd-hero { margin: 0; background: var(--color-ink-soft); }
+.pd-hero img { display: block; width: 100%; height: clamp(420px, 86svh, 1080px); object-fit: cover; }
+
+/* Summary */
+.pd-intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: clamp(40px, 8vw, 140px); align-items: start; padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
+.pd-intro__lead h2 { max-width: 900px; margin: 0 0 26px; font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; line-height: 1.04; letter-spacing: -.05em; }
+.pd-intro__lead p { max-width: 640px; margin: 0; color: var(--color-body); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.7; }
+.pd-intro__meta dl { margin: 0; }
+.pd-intro__meta dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--color-line-light); }
+.pd-intro__meta dl > div:last-child { border-bottom: 1px solid var(--color-line-light); }
+.pd-intro__meta dt { color: var(--color-muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding-top: 3px; }
+.pd-intro__meta dd { margin: 0; color: var(--color-ink-soft); font-size: 14px; line-height: 1.5; }
+.pd-intro__meta ul { margin: 0; padding: 0; list-style: none; }
+
+/* Gallery */
+.pd-gallery { display: flex; flex-direction: column; gap: var(--pd-gap); width: 100%; max-width: var(--pd-max); margin-inline: auto; padding: 0 clamp(22px, 3vw, 48px) clamp(64px, 8vw, 120px); }
+.pd-gallery:has(+ .pd-gallery) { padding-bottom: var(--pd-gap); }
+.pd-row { display: flex; gap: var(--pd-gap); }
+.pd-row--bleed { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); }
+.pd-shot { flex: var(--ratio) 1 0; min-width: 0; margin: 0; background: var(--color-surface); }
+.pd-shot img { display: block; width: 100%; height: auto; }
+
+/* Need and answer: the project's brief and the design response, set between the two galleries */
+.pd-brief { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 110px); padding-bottom: clamp(64px, 8vw, 120px); }
+.pd-brief__item { padding-top: 16px; border-top: 1px solid var(--color-line-ink); }
+.pd-brief__label { display: flex; gap: 14px; margin: 0 0 clamp(22px, 2.6vw, 40px); color: var(--color-muted); font-family: var(--font-display); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.pd-brief__label span { color: var(--color-ink-soft); }
+.pd-brief p { max-width: 640px; margin: 0; color: var(--color-ink-soft); font-family: var(--font-display); font-size: clamp(20px, 1.9vw, 30px); font-weight: 400; line-height: 1.3; letter-spacing: -.03em; }
+
+@media (max-width: 1000px) {
+    .pd-intro { grid-template-columns: 1fr; gap: 44px; }
+}
+
+@media (max-width: 760px) {
+    .pd-head { padding-top: 118px; }
+    .pd-head h1 { font-size: var(--inner-hero-title-size-mobile); line-height: .94; }
+    .pd-hero img { height: auto; aspect-ratio: 4 / 3; }
+    .pd-intro__meta dl > div { grid-template-columns: 96px minmax(0, 1fr); }
+    .pd-row { flex-wrap: wrap; }
+    .pd-shot { flex: 1 1 100%; }
+    .pd-row[data-count="3"] .pd-shot,
+    .pd-row[data-count="4"] .pd-shot { flex: 1 1 calc(50% - var(--pd-gap) / 2); }
+    .pd-row--bleed { width: auto; margin-left: 0; }
+    .pd-brief { grid-template-columns: 1fr; gap: 44px; }
+}
+

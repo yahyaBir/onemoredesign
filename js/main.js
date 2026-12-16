@@ -23,6 +23,13 @@
         let frame = null;
         let previousBehavior = '';
         let previousBehaviorPriority = '';
+        // Measured on wheel input (not every frame) to avoid forcing layout during the animation.
+        let maxY = 0;
+        let lastFrameY = -1;
+
+        function measureMaxY() {
+            return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        }
 
         function restoreScrollBehavior() {
             if (previousBehavior) {
@@ -70,7 +77,9 @@
 
         function animate(timestamp) {
             const currentY = window.scrollY;
-            const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            // The page can shrink mid-animation; re-measure only if scrolling stalls.
+            if (currentY === lastFrameY) maxY = measureMaxY();
+            lastFrameY = currentY;
             targetY = Math.max(0, Math.min(targetY, maxY));
             const difference = targetY - currentY;
 
@@ -105,7 +114,7 @@
             if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) delta *= 16;
             else if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) delta *= window.innerHeight;
 
-            const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            maxY = measureMaxY();
             const startY = frame === null ? window.scrollY : targetY;
             const nextY = Math.max(0, Math.min(startY + delta, maxY));
             if (Math.abs(nextY - startY) < 0.5) return;
@@ -118,6 +127,7 @@
                 previousBehaviorPriority = rootStyle.getPropertyPriority('scroll-behavior');
                 rootStyle.setProperty('scroll-behavior', 'auto', 'important');
                 animate.lastTimestamp = 0;
+                lastFrameY = -1;
                 frame = requestAnimationFrame(animate);
             }
         }
@@ -154,13 +164,13 @@
             });
         }
 
-        register('.projects__header,.references__header,.approach__header,.approach__footer,.about__header,.about__content,.studio-stats__heading,.about-page-intro,.about-philosophy__heading,.about-difference__heading,.about-studio__heading,.services-intro__statement,.services-working__heading,.services-projects__heading,.current__header,.current__footer,.final-cta__inner', 'text');
+        register('.projects__header,.references__header,.approach__header,.approach__footer,.about__header,.about__content,.studio-stats__heading,.about-page-intro,.about-philosophy__heading,.about-difference__heading,.about-studio__heading,.services-overview__heading,.services-working__heading,.services-projects__heading,.current__header,.current__footer,.final-cta__inner', 'text');
         register('.project-tile,.current-card,.about-approach__step,.about-process__step,.services-working__options article,.studio-stat', 'card', 95);
-        register('.projects-intro__eyebrow,.projects-intro h1,.projects-intro__bottom,.project-showcase__meta,.project-showcase__bottom,.project-information__top,.project-information h1,.project-information__metadata,.project-information__summary,.detail-intro,.project-slider,.project-film,.project-story,.page-cta,.about-manifesto>.section-kicker,.about-manifesto__content,.about-founder__content,.about-approach__heading,.about-page-hero__content,.about-process__heading,.about-philosophy__copy,.about-difference__copy,.about-studio__copy,.about-page-cta>*,.services-page-hero__meta,.services-page-hero__content,.services-intro__copy,.services-detail__heading,.services-detail__body,.services-working__note,.services-projects__heading>*,.services-page-cta>*,.news-page-hero__eyebrow,.news-page-hero h1,.news-page-hero__bottom,.news-feature__content,.news-archive__heading,.news-entry__body,.news-page-cta>*,.contact-heading .section-kicker,.contact-heading h1,.contact-lead,.contact-aside,.contact-form-area,.footer__top>*,.footer__bottom', 'text', 65);
-        register('.about-founder__portrait,.about__media,.news-feature__media,.news-entry__media,.media-frame', 'image', 45);
+        register('.projects-intro__eyebrow,.projects-intro h1,.projects-intro__bottom,.project-showcase__meta,.project-showcase__bottom,.pd-head__top,.pd-head h1,.pd-intro__lead,.pd-intro__meta,.pd-brief__item,.page-cta,.about-manifesto>.section-kicker,.about-manifesto__content,.about-founder__content,.about-approach__heading,.about-page-hero__content,.about-process__heading,.about-philosophy__copy,.about-difference__copy,.about-studio__copy,.about-page-cta>*,.services-page-hero__meta,.services-page-hero__content,.services-index li,.services-detail__heading,.services-detail__body,.services-working__note,.services-projects__heading>*,.services-page-cta>*,.news-page-hero__eyebrow,.news-page-hero h1,.news-page-hero__bottom,.news-feature__content,.news-archive__heading,.news-entry__body,.news-page-cta>*,.contact-heading .section-kicker,.contact-heading h1,.contact-lead,.contact-aside,.contact-form-area,.footer__top>*,.footer__bottom', 'text', 65);
+        register('.about-founder__portrait,.about__media,.news-feature__media,.news-entry__media', 'image', 45);
 
         document.querySelectorAll('main img[loading="lazy"]').forEach((image) => {
-            if (image.closest('.project-tile,.current-card,.news-entry,.about-founder__portrait,.about__media,.news-feature__media,.news-entry__media,.media-frame,.reference-logo,.product-viewer-stage,.product-viewer-dialog')) return;
+            if (image.closest('.project-tile,.current-card,.news-entry,.about-founder__portrait,.about__media,.news-feature__media,.news-entry__media,.reference-logo')) return;
             if (targets.has(image)) return;
             targets.add(image);
             image.dataset.scrollReveal = 'image';
@@ -405,9 +415,11 @@
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let visible = true;
         let selectedSource = '';
+        // Respect the browser's data-saver setting: keep the poster instead of streaming video.
+        const saveData = Boolean(navigator.connection && navigator.connection.saveData);
 
         function updatePlayback() {
-            if (reducedMotion.matches || document.hidden || !visible) {
+            if (reducedMotion.matches || saveData || document.hidden || !visible) {
                 heroVideo.pause();
                 return;
             }
@@ -419,7 +431,7 @@
         }
 
         function selectSource() {
-            if (reducedMotion.matches) {
+            if (reducedMotion.matches || saveData) {
                 heroVideo.pause();
                 heroVideo.classList.remove('is-playing');
                 heroVideo.removeAttribute('src');

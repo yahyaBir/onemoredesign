@@ -17,10 +17,6 @@ jobs:
       - name: Links, fragments, IDs and image metadata
         run: python3 scripts/check_site.py
       - name: JavaScript syntax
-        run: |
-          node --check js/main.js
-          node --check js/contact.js
-          node --check js/project.js
-          node --check js/project-media.js
-          node --check js/project-previews.js
-          node --check js/references.js
+        run: for file in js/*.js; do node --check "$file"; done
+      - name: Deploy folder builds
+        run: python3 build.py --dist

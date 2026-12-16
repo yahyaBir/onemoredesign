@@ -14,17 +14,43 @@ IMG_RE = re.compile(r"<img\b[^>]*>")
 A_RE = re.compile(r"<a\b[^>]*>")
 ID_RE = re.compile(r'\bid="([^"]+)"')
 LOCAL_PREFIXES = ("#", "mailto:", "tel:", "data:", "http:", "https:")
+LIVE_FORM_RECIPIENT = "hello@onemoredesign.com.tr"
+# Content that is fine while building the site but must be resolved before going live.
+# Reported as warnings, so they never block a build.
+LAUNCH_MARKERS = (
+    (re.compile(r"\[DOLDURUN:([^\]]*)\]"), "doldurulmamış alan: {0}"),
+    (re.compile(r"<!--\s*(Örnek[^>]*?)\s*-->"), "örnek içerik: {0}"),
+    (re.compile(r"<!--\s*(Taslak[^>]*?)\s*-->"), "taslak: {0}"),
+    (re.compile(r"All rights reserved"), "İngilizce metin: All rights reserved"),
+)
+
+
+def launch_warnings(page: Path, text: str) -> list[str]:
+    warnings = []
+    for pattern, message in LAUNCH_MARKERS:
+        for found in sorted(set(pattern.findall(text))):
+            warnings.append(f"{page.name}: " + message.format(found.strip() if isinstance(found, str) else ""))
+    for recipient in re.findall(r'action="https://formsubmit\.co/([^"]+)"', text):
+        if recipient != LIVE_FORM_RECIPIENT:
+            warnings.append(f"{page.name}: form {recipient} adresine gidiyor (yayında {LIVE_FORM_RECIPIENT} olmalı)")
+    return warnings
 
 
 def local_path(page: Path, value: str) -> Path | None:
     path = value.split("?")[0].split("#")[0]
     if not path:
         return None
+    if path.startswith("/"):
+        # Root-relative links (used by 404.html) resolve against the site root.
+        return (ROOT / path.lstrip("/")).resolve()
     return (page.parent / path).resolve()
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Turkish warnings on Windows consoles
     errors: list[str] = []
+    warnings: list[str] = []
 
     build_check = subprocess.run(
         [sys.executable, str(ROOT / "build.py"), "--check"],
@@ -37,6 +63,7 @@ def main() -> int:
 
     for page in PAGES:
         text = page.read_text(encoding="utf-8")
+        warnings += launch_warnings(page, text)
         ids = ID_RE.findall(text)
         for value in sorted({item for item in ids if ids.count(item) > 1}):
             errors.append(f"{page.name}: duplicate id #{value}")
@@ -82,6 +109,12 @@ def main() -> int:
             if f'id="{value}"' not in text:
                 errors.append(f"{page.name}: aria-controls target missing: {value}")
 
+        for srcset in re.findall(r'srcset="([^"]+)"', text):
+            for candidate in srcset.split(","):
+                target = local_path(page, candidate.strip().split(" ")[0])
+                if target and not target.exists():
+                    errors.append(f"{page.name}: missing srcset file {candidate.strip()}")
+
         for value in re.findall(r'(?:data-(?:desktop|mobile|src)|poster)="([^"]+)"', text):
             target = local_path(page, value)
             if target and not target.exists():
@@ -93,11 +126,10 @@ def main() -> int:
                 if target and not target.exists():
                     errors.append(f"{page.name}: missing project preview frame {value}")
 
-    media_config = (ROOT / "js/project-media.js")
-    if media_config.exists():
-        for value in set(re.findall(r'"(\./(?:images|videos)/[^"]+)"', media_config.read_text(encoding="utf-8"))):
-            if not (ROOT / value[2:]).exists():
-                errors.append(f"project-media.js: missing file {value}")
+    if warnings:
+        print(f"Yayın öncesi uyarılar ({len(warnings)}):")
+        for warning in warnings:
+            print(f"  ! {warning}")
 
     if errors:
         print("Site check failed:")

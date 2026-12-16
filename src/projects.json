@@ -1,0 +1,124 @@
+{
+  "_comment": "Product page media. Images are paths under images/ without the -640/-1280/-1920.webp suffix. Each gallery row is shown at the photos' own aspect ratios (no cropping); photos in one row share a height. 'bleed': true makes a single-photo row span the full window width. Only the hero is cropped; 'position' is its CSS object-position. 'tone': 'light' darkens text overlays on bright photos.",
+  "projects": {
+    "proje-ecopak": {
+      "name": "Ecopak X Vision 2000",
+      "cover": "projects/ecopak",
+      "hero": { "image": "projects/details/ecopak-xvision-02", "alt": "Ecopak X Vision 2000 solar panel temizleme robotu, önden görünüm", "position": "50% 55%" },
+      "gallery_a": [
+        { "images": [
+          { "image": "projects/details/ecopak-xvision-01", "alt": "Ecopak X Vision 2000 far ve tutamak detayı" },
+          { "image": "projects/details/ecopak-xvision-03", "alt": "Ecopak X Vision 2000 gövdesinin çapraz görünümü" }
+        ] },
+        { "bleed": true, "images": [
+          { "image": "projects/details/ecopak-xvision-04", "alt": "Ecopak X Vision 2000 gövde yüzeyleri, yakın plan" }
+        ] }
+      ],
+      "gallery_b": [
+        { "images": [
+          { "image": "projects/details/ecopak-xvision-05", "alt": "Ecopak X Vision 2000 karanlık zeminde yandan görünüm" },
+          { "image": "projects/details/ecopak-xvision-06", "alt": "Ecopak X Vision 2000 ürün ailesi görünümü" }
+        ] }
+      ]
+    },
+    "proje-robomation": {
+      "name": "Robomation",
+      "cover": "projects/robomation",
+      "hero": { "image": "projects/robomation", "alt": "Robomation robotik hücresi, mor zemin üzerinde", "position": "50% 50%" },
+      "gallery_a": [
+        { "images": [
+          { "image": "projects/details/robomation-01", "alt": "Robomation Assembly ikonu ve uygulama görseli" },
+          { "image": "projects/details/robomation-02", "alt": "Robomation Manufacturing ikonu ve uygulama görseli" },
+          { "image": "projects/details/robomation-03", "alt": "Robomation Packaging ikonu ve uygulama görseli" },
+          { "image": "projects/details/robomation-04", "alt": "Robomation Surface ikonu ve uygulama görseli" }
+        ] }
+      ],
+      "gallery_b": [
+        { "images": [
+          { "image": "projects/details/robomation-05", "alt": "Robomation katalog kapakları" },
+          { "image": "projects/details/robomation-06", "alt": "Robomation katalog iç sayfaları" }
+        ] }
+      ]
+    },
+    "proje-kuver": {
+      "name": "Kuver Professional",
+      "cover": "projects/kuver",
+      "hero": { "image": "projects/details/kuver-03", "alt": "Kuver Professional kampanya görseli: şef kıyafetli orkestra şefi", "position": "50% 40%" },
+      "gallery_a": [
+        { "images": [
+          { "image": "projects/details/kuver-06", "alt": "Kuver Professional mutfak ekipmanlarından oluşan kompozisyon" },
+          { "image": "projects/details/kuver-04", "alt": "Kuver Professional sos ambalajları" }
+        ] },
+        { "bleed": true, "images": [
+          { "image": "projects/details/kuver-01", "alt": "Kuver Professional katalog iç sayfaları" }
+        ] }
+      ],
+      "gallery_b": [
+        { "images": [
+          { "image": "projects/details/kuver-02", "alt": "Kuver Professional katalog kapağı" },
+          { "image": "projects/details/kuver-05", "alt": "Kuver Professional domates sosu ambalaj kutusu" }
+        ] }
+      ]
+    },
+    "proje-zeron": {
+      "name": "Zeron Lock",
+      "cover": "projects/zeron",
+      "hero": { "image": "projects/details/zeron-04", "alt": "Zeron Lock kilit, ekran ve tuş takımı görünümü", "position": "50% 50%", "tone": "light" },
+      "gallery_a": [
+        { "images": [
+          { "image": "projects/details/zeron-01", "alt": "Zeron Lock önden görünüm" },
+          { "image": "projects/details/zeron-03", "alt": "Zeron Lock alt gövde ve parmak izi okuyucu detayı" }
+        ] },
+        { "bleed": true, "images": [
+          { "image": "projects/details/zeron-06", "alt": "Zeron Lock tuş takımı, yakın plan" }
+        ] }
+      ],
+      "gallery_b": [
+        { "images": [
+          { "image": "projects/details/zeron-02", "alt": "Zeron Lock ekran ve logo detayı" },
+          { "image": "projects/details/zeron-05", "alt": "Zeron Lock ambalaj tasarımı" }
+        ] }
+      ]
+    },
+    "proje-skyart": {
+      "name": "Skyart",
+      "cover": "projects/skyart",
+      "hero": { "image": "projects/details/skyart-03", "alt": "Skyart kırmızı çerçeveli modüler yapı, sergi alanında", "position": "50% 55%" },
+      "gallery_a": [
+        { "bleed": true, "images": [
+          { "image": "projects/details/skyart-02", "alt": "Skyart kırmızı ve beyaz dış cephe" }
+        ] },
+        { "images": [
+          { "image": "projects/details/skyart-01", "alt": "Skyart iç mekân ve oturma düzeni" },
+          { "image": "projects/details/skyart-04", "alt": "Skyart dolum istasyonu tasarımı" }
+        ] }
+      ],
+      "gallery_b": [
+        { "images": [
+          { "image": "projects/details/skyart-05", "alt": "Skyart cephe ve logo uygulaması" },
+          { "image": "projects/details/skyart-06", "alt": "Skyart sandalye tasarımı" }
+        ] }
+      ]
+    },
+    "proje-ecopak-trx": {
+      "name": "Ecopak TRX",
+      "cover": "projects/ecopak-trx",
+      "hero": { "image": "projects/ecopak-trx", "alt": "Ecopak TRX yeşil gövde, yandan görünüm", "position": "50% 50%" },
+      "gallery_a": [
+        { "bleed": true, "images": [
+          { "image": "projects/details/ecopak-trx-02", "alt": "Ecopak TRX yeşil gövde, üstten görünüm" }
+        ] },
+        { "images": [
+          { "image": "projects/details/ecopak-trx-01", "alt": "Ecopak TRX gri gövde, yakın plan" },
+          { "image": "projects/details/ecopak-trx-03", "alt": "Ecopak TRX gri gövde, yandan görünüm" }
+        ] }
+      ],
+      "gallery_b": [
+        { "images": [
+          { "image": "projects/details/ecopak-trx-05", "alt": "Ecopak TRX çapraz görünüm" },
+          { "image": "projects/details/ecopak-trx-06", "alt": "Ecopak TRX gövde detayı" }
+        ] }
+      ]
+    }
+  }
+}

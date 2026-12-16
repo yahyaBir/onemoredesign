@@ -2,8 +2,8 @@
   {
     "out": "index.html",
     "slug": "index",
-    "title": "One More Design",
-    "description": "One More Design — Fikirden pazara uçtan uca ürün tasarımı.",
+    "title": "One More Design | Endüstriyel Ürün Tasarımı Stüdyosu",
+    "description": "One More Design, fikirden pazara uçtan uca çalışan bir ürün tasarım stüdyosu: ürün stratejisi, endüstriyel tasarım, ürün geliştirme ve üretime geçiş.",
     "body_class": "",
     "data_project": "",
     "styles": [
@@ -11,133 +11,132 @@
     ],
     "scripts": [
       "main.js",
-      "project-previews.js",
+      "project-pan.js",
       "references.js"
     ],
     "home_href": "#",
-    "section_prefix": ""
+    "section_prefix": "",
+    "name": "One More Design"
   },
   {
     "out": "proje-ecopak.html",
     "slug": "proje-ecopak",
-    "title": "Ecopak X Vision 2000 — One More Design",
-    "description": "Güneş enerjisi sistemlerinin verimliliğini korumak için tasarlanan otonom solar panel temizleme robotu.",
-    "body_class": "inner-page",
+    "title": "Ecopak X Vision 2000 Solar Panel Temizleme Robotu | One More Design",
+    "description": "Ecopak X Vision 2000: güneş enerjisi sistemlerinin verimliliğini korumak için tasarlanan otonom, modüler solar panel temizleme robotunun tasarımı.",
+    "body_class": "inner-page product-page",
     "data_project": "ecopak",
     "styles": [
       "style.css",
       "pages.css",
-      "project-viewer.css"
+      "product.css"
     ],
     "scripts": [
-      "main.js",
-      "project-media.js",
-      "project.js",
-      "product-viewer.js"
+      "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Ecopak X Vision 2000"
   },
   {
     "out": "proje-ecopak-trx.html",
     "slug": "proje-ecopak-trx",
-    "title": "Ecopak TRX — One More Design",
+    "title": "Ecopak TRX Robotik Ürün Tasarımı | One More Design",
     "description": "Alçak siluet, belirgin yüzeyler ve yeşil gövde. Ecopak TRX’in ürün karakterini oluşturan tasarım detaylarını keşfedin.",
-    "body_class": "inner-page",
+    "body_class": "inner-page product-page",
     "data_project": "ecopak-trx",
     "styles": [
       "style.css",
-      "pages.css"
+      "pages.css",
+      "product.css"
     ],
     "scripts": [
-      "main.js",
-      "project-media.js",
-      "project.js"
+      "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Ecopak TRX"
   },
   {
     "out": "proje-kuver.html",
     "slug": "proje-kuver",
-    "title": "Kuver Professional — One More Design",
-    "description": "Mutfak şefi ve orkestra şefi benzerliğinden ilham alan Kuver Professional marka ve ambalaj tasarımı.",
-    "body_class": "inner-page",
+    "title": "Kuver Professional Marka ve Ambalaj Tasarımı | One More Design",
+    "description": "Mutfak şefi ve orkestra şefi benzerliğinden ilham alan Kuver Professional için geliştirilen marka kimliği, ambalaj ve görsel iletişim tasarımı.",
+    "body_class": "inner-page product-page",
     "data_project": "kuver",
     "styles": [
       "style.css",
-      "pages.css"
+      "pages.css",
+      "product.css"
     ],
     "scripts": [
-      "main.js",
-      "project-media.js",
-      "project.js"
+      "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Kuver Professional"
   },
   {
     "out": "proje-robomation.html",
     "slug": "proje-robomation",
-    "title": "Robomation — One More Design",
-    "description": "Robomation ürün ailesi için geliştirilen işlev odaklı ikon ve katalog sistemi.",
-    "body_class": "inner-page",
+    "title": "Robomation İkon ve Katalog Sistemi | One More Design",
+    "description": "Robomation ürün ailesi için farklı entegrasyon uygulamalarının işlevlerini açık ve tutarlı biçimde anlatan ikon ve katalog sistemi tasarımı.",
+    "body_class": "inner-page product-page",
     "data_project": "robomation",
     "styles": [
       "style.css",
-      "pages.css"
+      "pages.css",
+      "product.css"
     ],
     "scripts": [
-      "main.js",
-      "project-media.js",
-      "project.js"
+      "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Robomation"
   },
   {
     "out": "proje-skyart.html",
     "slug": "proje-skyart",
-    "title": "Skyart — One More Design",
+    "title": "Skyart Endüstriyel Ürün Tasarımı | One More Design",
     "description": "Kırmızı çerçeve, geniş şeffaf yüzeyler ve yatay bir siluet. Skyart projesinde ölçek ile ürün kimliğinin birlikteliğini inceleyin.",
-    "body_class": "inner-page",
+    "body_class": "inner-page product-page",
     "data_project": "skyart",
     "styles": [
       "style.css",
-      "pages.css"
+      "pages.css",
+      "product.css"
     ],
     "scripts": [
-      "main.js",
-      "project-media.js",
-      "project.js"
+      "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Skyart"
   },
   {
     "out": "proje-zeron.html",
     "slug": "proje-zeron",
-    "title": "Zeron Lock — One More Design",
-    "description": "Zeron Lock; estetik, dayanıklılık ve kolay etkileşimi tek bir ürün tasarımında buluşturuyor.",
-    "body_class": "inner-page",
+    "title": "Zeron Lock Kilit Tasarımı | One More Design",
+    "description": "Zeron Lock; ekran, tuş takımı ve gövdeyi tek bir yüzeyde buluşturarak estetik, dayanıklılık ve kolay etkileşimi bir araya getiren ürün tasarımı.",
+    "body_class": "inner-page product-page",
     "data_project": "zeron",
     "styles": [
       "style.css",
-      "pages.css"
+      "pages.css",
+      "product.css"
     ],
     "scripts": [
-      "main.js",
-      "project-media.js",
-      "project.js"
+      "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Zeron Lock"
   },
   {
     "out": "projeler.html",
     "slug": "projeler",
-    "title": "Projeler — One More Design",
-    "description": "One More Design projelerini tam ekran video hikâyeleriyle keşfedin.",
+    "title": "Projeler — Endüstriyel Tasarım Çalışmaları | One More Design",
+    "description": "Robotik, otomasyon, teknoloji ve profesyonel ürünler alanlarında One More Design’ın endüstriyel tasarım, ürün geliştirme ve marka projeleri.",
     "body_class": "projects-page",
     "data_project": "",
     "styles": [
@@ -146,15 +145,16 @@
     ],
     "scripts": [
       "main.js",
-      "project-list.js"
+      "project-pan.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Projeler"
   },
   {
     "out": "hizmetler.html",
     "slug": "hizmetler",
-    "title": "Hizmetlerimiz — One More Design",
+    "title": "Hizmetler — Ürün ve Endüstriyel Tasarım | One More Design",
     "description": "Ürün stratejisi, endüstriyel tasarım, ürün geliştirme, üretime geçiş, marka iletişimi ve görselleştirme hizmetlerimiz.",
     "body_class": "inner-page services-page",
     "data_project": "",
@@ -166,13 +166,14 @@
       "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Hizmetler"
   },
   {
     "out": "hakkimizda.html",
     "slug": "hakkimizda",
-    "title": "Hakkımızda — One More Design",
-    "description": "One More Design; ürün tasarımı, geliştirme ve üretim arasında çalışan endüstriyel tasarım stüdyosu.",
+    "title": "Hakkımızda — Endüstriyel Tasarım Stüdyosu | One More Design",
+    "description": "One More Design; ürün tasarımı, geliştirme ve üretim arasında çalışan endüstriyel tasarım stüdyosu. Yaklaşımımızı ve çalışma biçimimizi tanıyın.",
     "body_class": "inner-page about-page",
     "data_project": "",
     "styles": [
@@ -183,13 +184,14 @@
       "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Hakkımızda"
   },
   {
     "out": "guncel.html",
     "slug": "guncel",
-    "title": "Güncel — One More Design",
-    "description": "One More Design stüdyosundan, projelerinden ve tasarım süreçlerinden güncel notlar.",
+    "title": "Güncel — Tasarım Notları ve Haberler | One More Design",
+    "description": "One More Design stüdyosundan, projelerinden ve tasarım süreçlerinden güncel notlar; endüstriyel tasarım ve üretim üzerine yazılar.",
     "body_class": "inner-page news-page",
     "data_project": "",
     "styles": [
@@ -200,13 +202,14 @@
       "main.js"
     ],
     "home_href": "./index.html",
-    "section_prefix": "./index.html"
+    "section_prefix": "./index.html",
+    "name": "Güncel"
   },
   {
     "out": "iletisim.html",
     "slug": "iletisim",
-    "title": "İletişim — One More Design",
-    "description": "Yeni ürün ve marka projeleriniz için One More Design ile iletişime geçin.",
+    "title": "İletişim — Ürün Tasarımı Projenizi Konuşalım | One More Design",
+    "description": "Yeni ürün, endüstriyel tasarım veya marka projeniz için One More Design ile iletişime geçin; proje briefinizi paylaşın, birlikte değerlendirelim.",
     "body_class": "inner-page",
     "data_project": "",
     "styles": [
@@ -216,6 +219,44 @@
     "scripts": [
       "main.js",
       "contact.js"
+    ],
+    "home_href": "./index.html",
+    "section_prefix": "./index.html",
+    "name": "İletişim"
+  },
+  {
+    "out": "kvkk.html",
+    "slug": "kvkk",
+    "title": "KVKK Aydınlatma Metni | One More Design",
+    "description": "One More Design web sitesi ve iletişim formu aracılığıyla işlenen kişisel veriler hakkında KVKK kapsamında aydınlatma metni.",
+    "body_class": "inner-page news-page",
+    "data_project": "",
+    "styles": [
+      "style.css",
+      "pages.css"
+    ],
+    "scripts": [
+      "main.js"
+    ],
+    "home_href": "./index.html",
+    "section_prefix": "./index.html",
+    "name": "KVKK Aydınlatma Metni"
+  },
+  {
+    "out": "404.html",
+    "slug": "404",
+    "name": "Sayfa bulunamadı",
+    "title": "Sayfa bulunamadı — One More Design",
+    "description": "Aradığınız sayfa bulunamadı. One More Design ana sayfasından veya projelerden devam edebilirsiniz.",
+    "noindex": true,
+    "body_class": "inner-page news-page",
+    "data_project": "",
+    "styles": [
+      "style.css",
+      "pages.css"
+    ],
+    "scripts": [
+      "main.js"
     ],
     "home_href": "./index.html",
     "section_prefix": "./index.html"

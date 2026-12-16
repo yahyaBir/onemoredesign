@@ -66,6 +66,7 @@
     --color-surface-trx: #20251f;
     --color-ink-deep: #181818;
     --color-ink-media: #1a1a1a;
+    --color-error: #a3262a;
     --font-display: 'Manrope', Arial, Helvetica, sans-serif;
     --font-sans: 'Inter', Arial, Helvetica, sans-serif;
     --page-gutter: clamp(24px, 3.2vw, 64px);
@@ -696,9 +697,10 @@ video {
 
     display: grid;
 
+    /* The info column never drops below the width of both hero buttons side by side. */
     grid-template-columns:
         minmax(0, 1.45fr)
-        minmax(340px, 0.55fr);
+        minmax(390px, 0.55fr);
 
     align-items: end;
 
@@ -1038,39 +1040,23 @@ video {
 
     transition:
         transform
-        0.9s
+        1.4s
         cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-tile > img.project-tile__slide {
-    z-index:0;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity 1.05s cubic-bezier(.37,0,.63,1);
-    will-change:transform,opacity;
-}
+/* Hover: the photo slowly glides in one direction, like a camera pan (touch screens: js/project-pan.js).
+   The glide is slow on the way in and quick on the way back. */
 
-.project-tile > img.project-tile__slide.is-active {
-    opacity:1;
-    animation:project-tile-pan 4.8s linear both;
-}
+.project-tile--vision { --pan-x: 4.5%; --pan-y: 0%; }
+.project-tile--robomation { --pan-x: 0%; --pan-y: 4.5%; }
+.project-tile--kuver { --pan-x: -4.5%; --pan-y: 0%; }
+.project-tile--zeron { --pan-x: 0%; --pan-y: -4.5%; }
+.project-tile--skyart { --pan-x: 4.5%; --pan-y: 0%; }
+.project-tile--trx { --pan-x: -4%; --pan-y: 0%; }
 
-.project-tile > img.project-tile__slide.is-active.is-reverse {
-    animation-name:project-tile-pan-reverse;
-}
-
-@keyframes project-tile-pan {
-    from { transform:translate3d(1.4%,.4%,0) scale(1.035); }
-    to { transform:translate3d(-1.4%,-.4%,0) scale(1.075); }
-}
-
-@keyframes project-tile-pan-reverse {
-    from { transform:translate3d(-1.4%,-.4%,0) scale(1.035); }
-    to { transform:translate3d(1.4%,.4%,0) scale(1.075); }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    .project-tile > img.project-tile__slide { animation:none; transition:none; }
+.project-tile.is-panning > img {
+    transform: scale(1.14) translate3d(var(--pan-x, 0%), var(--pan-y, 0%), 0);
+    transition: transform 7s cubic-bezier(.25, .46, .45, .94);
 }
 
 .project-tile--trx > img {
@@ -1180,8 +1166,9 @@ video {
 
 @media (hover: hover) {
 
-    .project-tile:hover > img:not(.project-tile__slide) {
-        transform: scale(1.035);
+    .project-tile:hover > img {
+        transform: scale(1.14) translate3d(var(--pan-x, 0%), var(--pan-y, 0%), 0);
+        transition: transform 7s cubic-bezier(.25, .46, .45, .94);
     }
 
     .project-tile:hover
@@ -1203,8 +1190,13 @@ video {
 
 }
 
-.project-tile:focus-visible > img:not(.project-tile__slide) {
-    transform: scale(1.035);
+.project-tile:focus-visible > img {
+    transform: scale(1.14) translate3d(var(--pan-x, 0%), var(--pan-y, 0%), 0);
+    transition: transform 7s cubic-bezier(.25, .46, .45, .94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-tile:is(:hover, :focus-visible, .is-panning) > img { transform: scale(1.035); transition: transform .9s ease; }
 }
 
 /* =========================================
@@ -2636,7 +2628,7 @@ video {
     display: grid;
 
     grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+        repeat(3, minmax(0, 1fr));
 
     gap:
         clamp(44px, 5vw, 72px)
@@ -2880,7 +2872,13 @@ span:last-child {
     }
 
     .current__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 42px 24px;
+    }
+
+    /* Three cards on two columns: the first spans the row so none is left alone. */
+    .current__grid > .current-card:first-child {
+        grid-column: 1 / -1;
     }
 
 }
@@ -3524,80 +3522,8 @@ span:last-child {
 
 /* Direction-aware navbar: reveal on upward scroll and keyboard focus. */
 
-.hero__eyebrow {
-    display: block;
-    width: fit-content;
-    padding-top: 5px;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-}
-
 .hero__description--secondary {
     margin-top: -12px;
-}
-
-.approach__header {
-    margin-bottom: clamp(54px, 7vw, 100px);
-}
-
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.service-card {
-    min-width: 0;
-    padding: 28px clamp(16px, 2.2vw, 36px) 34px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.service-card:not(:nth-child(3n + 1)) {
-    padding-left: clamp(16px, 2.2vw, 36px);
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.service-card__number {
-    display: block;
-    margin-bottom: 36px;
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-}
-
-.service-card h3 {
-    max-width: 340px;
-    min-height: 2.5em;
-    margin: 0 0 14px;
-    font-size: clamp(21px, 2vw, 30px);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.04em;
-}
-
-.service-card p {
-    max-width: 360px;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.services__footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    margin-top: 34px;
-}
-
-.services__footer p {
-    max-width: 700px;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 13px;
-    line-height: 1.6;
 }
 
 .about__signature {
@@ -3650,48 +3576,7 @@ span:last-child {
     transform:translateY(-2px);
 }
 
-@media (max-width: 1000px) {
-    .services-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .service-card:not(:nth-child(3n + 1)) {
-        padding-left: 0;
-        border-left: 0;
-    }
-
-    .service-card:nth-child(2n) {
-        padding-left: 24px;
-        border-left: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .service-card h3 {
-        min-height: 0;
-    }
-}
-
 @media (max-width: 650px) {
-    .services-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .service-card,
-    .service-card:not(:nth-child(3n + 1)),
-    .service-card:nth-child(2n) {
-        padding: 24px 0 28px;
-        border-left: 0;
-    }
-
-    .service-card__number {
-        margin-bottom: 20px;
-    }
-
-    .services__footer {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 24px;
-    }
-
     .footer__social {
         flex-wrap: wrap;
     }
@@ -3867,13 +3752,12 @@ button,
 .final-cta__button,
 .round-link,
 .send-button,
-.slider-controls button,
 .choice span {
     border-style: solid;
     background-clip: padding-box;
 }
 
-/* Shared project-showcase link, also used by the homepage services CTA. */
+/* Shared project-showcase link. */
 .project-showcase__link { display:inline-flex; align-items:center; justify-content:space-between; gap:32px; flex-shrink:0; min-width:175px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.55); color:var(--color-paper); font-size:13px; transition:color .25s ease,border-color .25s ease; }
 .project-showcase__link span:last-child { font-size:24px; transition:transform .25s ease; }
 .project-showcase__link:is(:hover,:focus-visible,:active) { color:var(--color-accent-pale); border-color:var(--color-accent-pale); }
@@ -3934,3 +3818,7 @@ button,
         transition:none;
     }
 }
+
+/* Footer legal line: copyright and the KVKK notice link. */
+.footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; transition: color .25s ease; }
+.footer__legal a:is(:hover, :focus-visible) { color: var(--color-accent-pale); }
