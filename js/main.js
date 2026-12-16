@@ -153,9 +153,14 @@
 
         const targets = new Set();
 
+        // Anything already on screen when the page opens is left alone: animating it
+        // reads as a blank page that fills in late, especially on phones.
+        const initialFold = window.innerHeight;
+        const startsOnScreen = (element) => window.scrollY < 4 && element.getBoundingClientRect().top < initialFold;
+
         function register(selector, type = 'text', stagger = 0) {
             document.querySelectorAll(selector).forEach((element, index) => {
-                if (targets.has(element)) return;
+                if (targets.has(element) || startsOnScreen(element)) return;
                 targets.add(element);
                 element.dataset.scrollReveal = type;
                 if (stagger) {
@@ -171,7 +176,7 @@
 
         document.querySelectorAll('main img[loading="lazy"]').forEach((image) => {
             if (image.closest('.project-tile,.current-card,.news-entry,.about-founder__portrait,.about__media,.news-feature__media,.news-entry__media,.reference-logo')) return;
-            if (targets.has(image)) return;
+            if (targets.has(image) || startsOnScreen(image)) return;
             targets.add(image);
             image.dataset.scrollReveal = 'image';
         });

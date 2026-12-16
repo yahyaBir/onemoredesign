@@ -397,6 +397,8 @@ def build_page(page: dict, header: str, footer: str, layout: str, projects: dict
         for name in page["scripts"]
     )
     output = fill(layout).replace("{{styles}}", styles).replace("{{scripts}}", scripts)
+    # ↗ (U+2197) has an emoji form; U+FE0E keeps it a plain text arrow on iOS and Android.
+    output = output.replace("\u2197\ufe0e", "\u2197").replace("\u2197", "\u2197\ufe0e")
     if page.get("noindex"):
         # The 404 page is served at any missing URL, so its links must not depend on the path.
         output = output.replace('="./', '="/')

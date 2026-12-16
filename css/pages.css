@@ -79,9 +79,10 @@
 .legal ul { margin:0 0 16px; padding-left:20px; }
 .legal li { margin-bottom:8px; }
 .legal strong { color:var(--color-ink-soft); font-weight:600; }
-.legal a { color:var(--color-ink-soft); text-decoration:underline; text-underline-offset:3px; }
+.legal a { color:var(--color-ink-soft); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 .legal__facts { margin:20px 0 0; }
 .legal__facts > div { display:grid; grid-template-columns:110px minmax(0,1fr); gap:16px; padding:12px 0; border-top:1px solid var(--color-line-light); }
+@media(max-width:420px) { .legal__facts > div { grid-template-columns:1fr; gap:4px; } }
 .legal__facts > div:last-child { border-bottom:1px solid var(--color-line-light); }
 .legal__facts dt { padding-top:4px; color:var(--color-muted); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
 .legal__facts dd { margin:0; }
@@ -116,7 +117,7 @@
 
 /* Services page: flexible service scope, working model, and next step. */
 .services-page-hero { min-height:78svh; padding-top:155px; padding-bottom:clamp(70px,10vh,130px); display:flex; flex-direction:column; justify-content:flex-end; background:var(--color-ink); color:var(--color-paper); }
-.services-page-hero__meta { display:flex; justify-content:space-between; gap:20px; color:rgba(255,255,255,.7); font-size:11px; letter-spacing:.12em; }
+.services-page-hero__meta { display:flex; justify-content:space-between; gap:20px; color:rgba(255,255,255,.7); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
 .services-page-hero__content { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr); align-items:end; gap:clamp(45px,8vw,130px); margin-top:clamp(100px,16vh,210px); }
 .services-page-hero h1 { max-width:1000px; margin:0; font-size:clamp(70px,11vw,165px); font-weight:400; line-height:.88; letter-spacing:-.075em; }
 .services-page-hero .title-dot { color:var(--color-accent-pale); }
@@ -723,3 +724,16 @@
     .project-information__summary h2 { margin-bottom:16px; font-size:28px; }
 }
 @media(prefers-reduced-motion:reduce) { .project-information__more,.project-information__more span { transition:none; } }
+
+/* Phones: text-only opening heroes size to their content, right under the navbar.
+   The photo hero (Hakkımızda) keeps the shared full-screen height. */
+@media(max-width:700px) {
+ .projects-intro,
+ .services-page-hero,
+ .news-page-hero,
+ .contact-heading {
+  height:auto;
+  min-height:0;
+  padding-top:116px;
+ }
+}

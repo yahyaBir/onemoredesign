@@ -233,6 +233,10 @@ video {
     align-items: center;
 
     width: fit-content;
+
+    /* A 7px-tall logo is too small to tap: grow the hit area without moving the layout. */
+    padding-block: 16px;
+    margin-block: -16px;
 }
 
 .navbar__logo img {
@@ -1213,7 +1217,8 @@ video {
     }
 
     .projects__header {
-        grid-template-columns: 1fr;
+        /* minmax(0, …): a long word must not widen the column past the screen. */
+        grid-template-columns: minmax(0, 1fr);
 
         gap: 30px;
     }
@@ -1271,8 +1276,9 @@ video {
     }
 
     .projects__title {
+        /* "Tasarladıklarımız." is one 7.6em word: 11.4vw keeps it inside the page gutters down to 320px. */
         font-size:
-            clamp(52px, 15vw, 72px);
+            clamp(34px, 11.4vw, 72px);
     }
 
     .projects__intro {
@@ -2216,7 +2222,7 @@ video {
         position: absolute;
 
         top: -7px;
-        left: -50px;
+        left: -45px;
 
         width: 15px;
         height: 15px;
@@ -3599,6 +3605,7 @@ span:last-child {
 @keyframes references-marquee { to { transform:translateX(-50%); } }
 @media(max-width:650px) {
  .references__group { gap:26px; padding-right:26px; }
+ .references__track { animation-duration:20s; }
  .references__group .reference-logo { flex-basis:120px; min-height:96px; padding:8px; }
  .references__group .reference-logo img { max-width:120px; max-height:48px; }
 }
