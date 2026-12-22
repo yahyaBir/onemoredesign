@@ -40,10 +40,10 @@ def local_path(page: Path, value: str) -> Path | None:
     path = value.split("?")[0].split("#")[0]
     if not path:
         return None
-    if path.startswith("/"):
-        # Root-relative links (used by 404.html) resolve against the site root.
-        return (ROOT / path.lstrip("/")).resolve()
-    return (page.parent / path).resolve()
+    # Root-relative links (used by 404.html) resolve against the site root.
+    target = (ROOT / path.lstrip("/") if path.startswith("/") else page.parent / path).resolve()
+    # "./" and "/" are the homepage.
+    return target / "index.html" if target.is_dir() else target
 
 
 def main() -> int:

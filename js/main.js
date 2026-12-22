@@ -588,3 +588,20 @@
     });
 
 })();
+
+
+/* Logo on the homepage: scroll to the top instead of reloading, and keep the address clean (no "#"). */
+(() => {
+    const isHome = /\/(index\.html)?$/.test(window.location.pathname);
+    if (!isHome) return;
+
+    document.querySelectorAll('.navbar__logo, .footer__logo').forEach((logo) => {
+        logo.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            window.history.replaceState(null, '', './');
+        });
+    });
+})();

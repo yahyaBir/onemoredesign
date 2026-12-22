@@ -4,6 +4,7 @@
   "installCommand": "",
   "buildCommand": "python3 build.py --dist",
   "outputDirectory": "dist",
+  "redirects": [{ "source": "/index.html", "destination": "/", "permanent": true }],
   "headers": [
     {
       "source": "/(.*)",
