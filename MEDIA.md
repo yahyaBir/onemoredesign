@@ -1,7 +1,7 @@
 # Medya düzeni
 
 - `images/brand/`: One More Design logoları; navbar ve footer SVG kullanır.
-- `images/projects/`: Proje görsellerinin 640, 1280 ve 1920 piksel WebP sürümleri. Detay sayfaları ve ana sayfa proje kartları responsive görselleri `srcset` ile seçer. `images/projects/details/` proje detay galerilerinde kullanılan Drive kaynaklı optimize görselleri içerir.
+- `images/projects/`: Proje görsellerinin 640, 960, 1280 ve 1920 piksel WebP sürümleri. Detay sayfaları ve ana sayfa proje kartları responsive görselleri `srcset` ile seçer. `images/projects/details/` proje detay galerilerinde kullanılan Drive kaynaklı optimize görselleri içerir.
 - `images/references/`: Referans logoları (WebP, near-lossless); etraflarındaki şeffaf boşluklar kırpılmıştır.
 - `images/posters/`: Videoların yüklenmesi veya otomatik oynatmanın engellenmesi durumunda görünen kapaklar (WebP).
 - `images/originals/`: Eklenen fotoğraf ve referans logolarının değiştirilmemiş kaynakları.
@@ -28,11 +28,11 @@ Sayfa iskeleti `src/` altındaki partial ve içerik dosyalarından üretilir. D�
 - `proje-ecopak.html`, `proje-robomation.html`, `proje-kuver.html`, `proje-zeron.html`, `proje-skyart.html`, `proje-ecopak-trx.html`: altı detay sayfası; başlık, tam genişlik görsel, tanıtım ve künye, iki fotoğraf galerisi (aralarında projeye özel “İhtiyaç / Çözüm” bölümü) ve iletişim bağlantısı.
 - `iletisim.html`: iletişim bilgileri ve proje briefi formu.
 - `css/pages.css`: iç sayfaların responsive stilleri; `css/product.css`: ürün detay sayfaları.
-- `js/contact.js`: form doğrulama ve FormSubmit ile gönderim; başarısız olursa e-posta bağlantısı.
-- `hizmetler.html`: hizmet özeti (6 bağlantılı kart) ve her hizmet için örnek proje görseli, kısa özet, 4 öne çıkan madde ve “Tüm kapsamı gör” açılır listesi. Görseller `{{img:yol|alt|sizes}}` etiketiyle eklenir; `build.py` bunu 640/1280/1920 WebP setine çevirir.
-- `kvkk.html`: KVKK aydınlatma metni (taslak; `src/pages/kvkk.main.html`). Footer'dan ve iletişim formundaki aydınlatma ve açık rıza kutularından bağlantı verilir.
+- `js/contact.js`: form doğrulama; ziyaretçinin e-posta uygulamasında hazır mesaj açar, metni kopyalama seçeneği sunar.
+- `hizmetler.html`: hizmet özeti (6 bağlantılı kart) ve her hizmet için örnek proje görseli, kısa özet, 4 öne çıkan madde ve “Tüm kapsamı gör” açılır listesi. Görseller `{{img:yol|alt|sizes}}` etiketiyle eklenir; `build.py` bunu 640/960/1280/1920 WebP setine çevirir.
+- `kvkk.html`: KVKK aydınlatma metni (taslak; `src/pages/kvkk.main.html`). Footer'dan ve iletişim formundaki aydınlatma kutusundan bağlantı verilir.
 
-İletişim formu FormSubmit (formsubmit.co) üzerinden doğrudan e-posta gönderir. Alıcı, `src/pages/iletisim.main.html` içindeki formun `action` adresidir (`info@onemoredesign.com.tr`). Yeni bir alıcıya ilk gönderimde FormSubmit o adrese bir etkinleştirme e-postası yollar; onaylanana kadar mesajlar iletilmez. Gönderim başarısız olursa ziyaretçiye `info@onemoredesign.com.tr` için hazır bir e-posta bağlantısı gösterilir. Gizli `_honey` alanı spam botlarını ayıklar. Adres, telefon, müşteri sonuçları veya teknik ürün özellikleri eklenmemiştir.
+İletişim formu hiçbir servise veri göndermez; bilgileri ziyaretçinin e-posta uygulamasında bir mesaj taslağına dönüştürür. Alıcı, `src/pages/iletisim.main.html` içindeki formun `action` adresidir (`mailto:info@onemoredesign.com.tr`). Uygulama açılmazsa veya mesaj uzunsa ziyaretçi metni kopyalayabilir. Adres, telefon, müşteri sonuçları veya teknik ürün özellikleri eklenmemiştir.
 
 Kontroller: `python3 build.py --check` ve `python3 scripts/check_site.py`. `check_site.py` ayrıca “Yayın öncesi uyarılar” listesi yazar: yorumla işaretli örnek içerikler, `[DOLDURUN: …]` alanları, İngilizce kalıntılar ve formun yayın adresine gitmemesi. Bunlar derlemeyi durdurmaz ama yayından önce sıfırlanmalıdır. Diğer kontroller: yerel dosya ve sayfa bağlantıları, fragment hedefleri, görsel ölçüleri, JavaScript davranışı ve form doğrulaması. Görsel kontrol Chrome ile masaüstü ve mobil ekran görüntüleri üzerinden yapılmıştır.
 
@@ -43,6 +43,6 @@ Kontroller: `python3 build.py --check` ve `python3 scripts/check_site.py`. `chec
 - Her galeri satırı (`images`) 1–4 fotoğraf alır. Fotoğraflar kırpılmaz: aynı satırdakiler ortak bir yüksekliğe getirilir ve genişlikleri kendi en-boy oranlarına göre paylaşılır. `"bleed": true` olan satır ekranın tam genişliğine yayılır. Mobilde 3–4 fotoğraflı satırlar ikişerli dizilir.
 - Proje listesi sayfası (`projeler.html`) her ürün için `hero` görselini, dikey telefon ekranında ise kare `cover` görselini gösterir.
 
-Görsel yolları `images/` altına göredir ve uzantısız yazılır (`projects/details/zeron-01`). Her görselin `-640.webp`, `-1280.webp` ve `-1920.webp` sürümleri bulunmalıdır; boyutlar build sırasında WebP dosyasından okunur. Fotoğraflar en az 1920 piksel genişliğinde olmalıdır; aksi hâlde büyük ekranda küçük ve bulanık görünür.
+Görsel yolları `images/` altına göredir ve uzantısız yazılır (`projects/details/zeron-01`). Her görselin `-640.webp`, `-960.webp`, `-1280.webp` ve `-1920.webp` sürümleri bulunmalıdır; boyutlar build sırasında WebP dosyasından okunur. Fotoğraflar en az 1920 piksel genişliğinde olmalıdır; aksi hâlde büyük ekranda küçük ve bulanık görünür.
 
 Ana sayfa hero videosu H.264, sessiz ve fast-start olarak sıkıştırılmıştır; kaynak dosyalar `videos/originals/` altında tutulur ve deploy dışında bırakılır. Navbar aşağı kaydırmada gizlenir, yukarı kaydırmada görünür.

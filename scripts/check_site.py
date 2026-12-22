@@ -30,7 +30,7 @@ def launch_warnings(page: Path, text: str) -> list[str]:
     for pattern, message in LAUNCH_MARKERS:
         for found in sorted(set(pattern.findall(text))):
             warnings.append(f"{page.name}: " + message.format(found.strip() if isinstance(found, str) else ""))
-    for recipient in re.findall(r'action="https://formsubmit\.co/([^"]+)"', text):
+    for recipient in re.findall(r'action="(?:mailto:|https://formsubmit\.co/)([^"]+)"', text):
         if recipient != LIVE_FORM_RECIPIENT:
             warnings.append(f"{page.name}: form {recipient} adresine gidiyor (yayında {LIVE_FORM_RECIPIENT} olmalı)")
     return warnings

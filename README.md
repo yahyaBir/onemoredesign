@@ -74,7 +74,7 @@ python3 scripts/check_site.py # links, fragments, IDs, image dimensions, ARIA co
 - `js/main.js`: mobile menu, header scrolling, hero video and both timelines.
 - `js/project-pan.js`: slow camera-pan on project photos. Homepage tiles pan on hover (CSS; on touch screens the tile on screen pans), the project list pans the section on screen. Directions are the `--pan-x`/`--pan-y` values in `css/style.css` and `css/pages.css`.
 - `js/references.js`: reference carousel with a static no-JS grid fallback.
-- `js/contact.js`: contact form validation and sending through FormSubmit (recipient = the form's `action` in `src/pages/iletisim.main.html`), with a mailto fallback.
+- `js/contact.js`: contact form validation; opens the visitor's e-mail app with the message filled in, plus a copy-text panel. No form service is used (recipient = the form's `mailto:` action in `src/pages/iletisim.main.html`).
 
 Smooth wheel scrolling (`js/main.js`) measures the page height when wheel input arrives, not on every animation frame, to avoid layout work while scrolling. The homepage hero video is not loaded when the browser's data-saver mode is on; the poster stays visible.
 

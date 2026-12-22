@@ -26,8 +26,8 @@
     <link rel="preload" href="./assets/fonts/inter-latin-ext-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./css/style.css?v=9cb0931909">
-    <link rel="stylesheet" href="./css/pages.css?v=028639bc86">
+    <link rel="stylesheet" href="./css/style.css?v=ee26ed48b1">
+    <link rel="stylesheet" href="./css/pages.css?v=8b6f5e1b38">
 </head>
 <body class="inner-page">
     <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -246,14 +246,10 @@
     </div>
 </aside>
 <div class="contact-form-area">
-    <!-- Form gönderimleri action adresindeki e-postaya gider (FormSubmit). -->
-    <form id="projectForm" action="https://formsubmit.co/info@onemoredesign.com.tr" method="post" novalidate aria-labelledby="formTitle">
+    <!-- Form hiçbir servise veri göndermez: js/contact.js bilgileri ziyaretçinin e-posta uygulamasında, action adresine yazılmış bir taslağa dönüştürür. -->
+    <form id="projectForm" action="mailto:info@onemoredesign.com.tr" method="post" enctype="text/plain" novalidate aria-labelledby="formTitle">
         <h2 id="formTitle">Ne tasarlayalım?</h2>
         <p class="form-intro">Birkaç detay paylaşın, projenizi tanıyalım. * işaretli alanlar zorunludur.</p>
-        <input type="hidden" name="_subject" value="Yeni proje / One More Design">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://onemoredesign.com.tr/iletisim.html?gonderildi=1">
-        <div class="form-honey" aria-hidden="true"><label>Bu alanı boş bırakın<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-grid">
             <label>Ad Soyad *<input name="name" autocomplete="name" maxlength="120" required placeholder="Adınız ve soyadınız"></label>
             <label>Şirket<input name="company" autocomplete="organization" maxlength="160" placeholder="Şirket / marka adı"></label>
@@ -284,18 +280,23 @@
             <label>Yaklaşık bütçe<input name="budget" maxlength="120" placeholder="Tutar ve para birimi (isteğe bağlı)"></label>
         </div>
         <label class="form-consent"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="./kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum ve anladım. *</span></label>
-        <label class="form-consent"><input type="checkbox" name="acik_riza" value="Evet" required><span>Form bilgilerimin, <a href="./kvkk.html#acik-riza" target="_blank" rel="noopener">Açık Rıza Metni</a>’nde açıklandığı şekilde yurt dışında bulunan form servisine aktarılmasına açık rıza veriyorum. *</span></label>
-        <p class="form-note" id="sendNote">Bilgileriniz yalnızca projeniz hakkında size dönüş yapmak için kullanılır. Açık rıza vermek istemezseniz bize doğrudan <a href="mailto:info@onemoredesign.com.tr">e&#8209;posta</a> ile yazabilirsiniz.</p>
+        <p class="form-note" id="sendNote">Devam ettiğinizde e&#8209;posta uygulamanız, yazdıklarınızla hazırlanmış bir mesajla açılır; göndermeden önce kontrol edebilirsiniz. Bilgileriniz yalnızca projeniz hakkında size dönüş yapmak için kullanılır.</p>
         <div class="form-actions">
-            <button class="send-button" type="submit" aria-describedby="sendNote">Gönder <span aria-hidden="true">↗︎</span></button>
+            <button class="send-button" type="submit" aria-describedby="sendNote">E&#8209;postayı hazırla <span aria-hidden="true">↗︎</span></button>
         </div>
         <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
     </form>
     <div class="form-success" id="formSuccess" hidden tabindex="-1">
-        <span class="section-kicker">Mesajınız bize ulaştı</span>
-        <h2>Teşekkürler<span class="title-dot">.</span></h2>
-        <p>Projenizi inceleyip en kısa sürede size dönüş yapacağız.</p>
-        <button class="copy-button" type="button" id="formReset">Yeni bir mesaj gönder</button>
+        <span class="section-kicker">Son adım</span>
+        <h2>E&#8209;postanız hazır<span class="title-dot">.</span></h2>
+        <p id="draftHint">E&#8209;posta uygulamanız açıldıysa mesajı oradan gönderin. Açılmadıysa aşağıdaki metni kopyalayıp <a href="mailto:info@onemoredesign.com.tr">info@onemoredesign.com.tr</a> adresine yollayın.</p>
+        <pre class="form-draft" id="formDraft" tabindex="0" role="region" aria-label="Hazırlanan mesaj"></pre>
+        <div class="form-actions">
+            <button class="copy-button" type="button" id="copyDraft">Metni kopyala</button>
+            <a class="copy-button" id="openMail" href="mailto:info@onemoredesign.com.tr">E&#8209;posta uygulamasını aç</a>
+            <button class="copy-button" type="button" id="formReset">Forma dön</button>
+        </div>
+        <p id="draftStatus" class="form-status" role="status" aria-live="polite"></p>
     </div>
 </div>
 </section>
@@ -362,6 +363,6 @@
     </div>
 </footer>
 <script src="./js/main.js?v=35a064f2cb"></script>
-<script src="./js/contact.js?v=a164e2b9cb"></script>
+<script src="./js/contact.js?v=d924cfbde0"></script>
 </body>
 </html>

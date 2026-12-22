@@ -290,12 +290,12 @@ def webp_size(path: Path) -> tuple[int, int]:
 
 
 def responsive_image(image: str, alt: str, sizes: str, *, eager: bool = False, extra: str = "") -> str:
-    """<img> with the 640/1280/1920 WebP versions every project photo has."""
+    """<img> with the 640/960/1280/1920 WebP versions every project photo has."""
     width, height = webp_size(ROOT / "images" / f"{image}-1920.webp")
     base = f"./images/{image}"
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (
-        f'<img src="{base}-1280.webp" srcset="{base}-640.webp 640w, {base}-1280.webp 1280w, {base}-1920.webp 1920w" '
+        f'<img src="{base}-1280.webp" srcset="{base}-640.webp 640w, {base}-960.webp 960w, {base}-1280.webp 1280w, {base}-1920.webp 1920w" '
         f'sizes="{sizes}" alt="{html.escape(alt, quote=True)}" width="{width}" height="{height}" {loading} decoding="async"{extra}>'
     )
 
@@ -348,14 +348,14 @@ def showcase_html(slug: str, projects: dict) -> str:
     return (
         '<picture class="project-showcase__media">'
         f'<source media="(max-width: 760px) and (orientation: portrait)" '
-        f'srcset="{cover}-640.webp 640w, {cover}-1280.webp 1280w, {cover}-1920.webp 1920w" sizes="100vw">'
+        f'srcset="{cover}-640.webp 640w, {cover}-960.webp 960w, {cover}-1280.webp 1280w, {cover}-1920.webp 1920w" sizes="100vw">'
         f"{img}</picture>"
     )
 
 
 def build_page(page: dict, header: str, footer: str, layout: str, projects: dict | None = None) -> str:
     main_html = (SRC / "pages" / f'{page["slug"]}.main.html').read_text(encoding="utf-8").rstrip()
-    # {{img:projects/details/name|alt text|sizes}} -> responsive <img> from the 640/1280/1920 WebP set.
+    # {{img:projects/details/name|alt text|sizes}} -> responsive <img> from the 640/960/1280/1920 WebP set.
     main_html = re.sub(
         r"\{\{img:([^|}]+)\|([^|}]*)\|([^}]+)\}\}",
         lambda m: responsive_image(m.group(1), m.group(2), m.group(3)),
