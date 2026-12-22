@@ -27,7 +27,7 @@
     <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/manrope-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./css/style.css?v=9cb0931909">
-    <link rel="stylesheet" href="./css/pages.css?v=f1d44ad8b7">
+    <link rel="stylesheet" href="./css/pages.css?v=028639bc86">
 </head>
 <body class="inner-page">
     <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -234,7 +234,7 @@
 <aside class="contact-aside">
     <span class="section-kicker">İletişim</span>
     <h2>Tanışmak için<br>bir merhaba yeter.</h2>
-    <a class="contact-email" href="mailto:hello@onemoredesign.com.tr">hello@onemoredesign.com.tr <span aria-hidden="true">↗︎</span></a>
+    <a class="contact-email" href="mailto:info@onemoredesign.com.tr">info@onemoredesign.com.tr <span aria-hidden="true">↗︎</span></a>
     <p>Projenizi formda özetleyebilir veya doğrudan e&#8209;posta ile paylaşabilirsiniz.</p>
     <ul class="contact-social" aria-label="Sosyal medya">
         <li><a href="https://www.instagram.com/onemoredesign.co/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗︎</span></a></li>
@@ -246,8 +246,8 @@
     </div>
 </aside>
 <div class="contact-form-area">
-    <!-- Form gönderimleri action adresindeki e-postaya gider (FormSubmit). Test adresi; yayında hello@onemoredesign.com.tr ile değiştirin. -->
-    <form id="projectForm" action="https://formsubmit.co/yyahyabir@gmail.com" method="post" novalidate aria-labelledby="formTitle">
+    <!-- Form gönderimleri action adresindeki e-postaya gider (FormSubmit). -->
+    <form id="projectForm" action="https://formsubmit.co/info@onemoredesign.com.tr" method="post" novalidate aria-labelledby="formTitle">
         <h2 id="formTitle">Ne tasarlayalım?</h2>
         <p class="form-intro">Birkaç detay paylaşın, projenizi tanıyalım. * işaretli alanlar zorunludur.</p>
         <input type="hidden" name="_subject" value="Yeni proje / One More Design">
@@ -283,8 +283,9 @@
             </select></label>
             <label>Yaklaşık bütçe<input name="budget" maxlength="120" placeholder="Tutar ve para birimi (isteğe bağlı)"></label>
         </div>
-        <label class="form-consent"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="./kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum. Bilgilerimin, talebime dönüş yapılması için yurt dışında bulunan form servisi aracılığıyla iletilmesine açık rıza veriyorum. *</span></label>
-        <p class="form-note" id="sendNote">Bilgileriniz yalnızca projeniz hakkında size dönüş yapmak için kullanılır. Onay vermek istemezseniz bize doğrudan <a href="mailto:hello@onemoredesign.com.tr">e&#8209;posta</a> ile yazabilirsiniz.</p>
+        <label class="form-consent"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="./kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum ve anladım. *</span></label>
+        <label class="form-consent"><input type="checkbox" name="acik_riza" value="Evet" required><span>Form bilgilerimin, <a href="./kvkk.html#acik-riza" target="_blank" rel="noopener">Açık Rıza Metni</a>’nde açıklandığı şekilde yurt dışında bulunan form servisine aktarılmasına açık rıza veriyorum. *</span></label>
+        <p class="form-note" id="sendNote">Bilgileriniz yalnızca projeniz hakkında size dönüş yapmak için kullanılır. Açık rıza vermek istemezseniz bize doğrudan <a href="mailto:info@onemoredesign.com.tr">e&#8209;posta</a> ile yazabilirsiniz.</p>
         <div class="form-actions">
             <button class="send-button" type="submit" aria-describedby="sendNote">Gönder <span aria-hidden="true">↗︎</span></button>
         </div>
@@ -351,7 +352,7 @@
                     <path d="M6.5 8.5H3.5V21h3V8.5zM5 3A1.75 1.75 0 105 6.5 1.75 1.75 0 005 3zM20.5 13.5c0-3.6-1.9-5.3-4.5-5.3-2.1 0-3 1.1-3.5 1.9V8.5h-3V21h3v-6.2c0-1.6.3-3.2 2.4-3.2 2 0 2.1 1.9 2.1 3.3V21h3.5v-7.5z"/>
                 </svg>
             </a>
-            <a class="footer__social-icon footer__email" href="mailto:hello@onemoredesign.com.tr" aria-label="E-posta gönder">
+            <a class="footer__social-icon footer__email" href="mailto:info@onemoredesign.com.tr" aria-label="E-posta gönder">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.1L4.7 7h14.6L12 12.1zM4 8.4V17h16V8.4l-7.4 5.1a1 1 0 01-1.2 0L4 8.4z"/>
                 </svg>
@@ -361,6 +362,6 @@
     </div>
 </footer>
 <script src="./js/main.js?v=35a064f2cb"></script>
-<script src="./js/contact.js?v=87bfd46682"></script>
+<script src="./js/contact.js?v=a164e2b9cb"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
     const resetButton = document.getElementById('formReset');
     const sendButton = form.querySelector('.send-button');
     const sendLabel = sendButton?.firstChild;
-    const fallbackEmail = 'hello@onemoredesign.com.tr';
+    const fallbackEmail = 'info@onemoredesign.com.tr';
     const endpoint = form.action.replace('://formsubmit.co/', '://formsubmit.co/ajax/');
     const emailPattern = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 
@@ -19,7 +19,8 @@
         name: 'Lütfen adınızı ve soyadınızı yazın.',
         email: 'Lütfen geçerli bir e-posta adresi yazın (ör. ad@sirket.com).',
         message: 'Lütfen projenizden kısaca bahsedin.',
-        kvkk: 'Formu gönderebilmek için aydınlatma metnini onaylamanız gerekiyor.'
+        kvkk: 'Lütfen aydınlatma metnini okuduğunuzu belirtin.',
+        acik_riza: 'Form yurt dışındaki bir servisle iletildiği için açık rızanız gerekiyor. Dilerseniz bize e-posta ile yazabilirsiniz.'
     };
 
     const projectNames = {
@@ -59,7 +60,7 @@
     }
 
     function validate() {
-        const fields = ['name', 'email', 'message', 'kvkk'].map((name) => form.elements[name]);
+        const fields = ['name', 'email', 'message', 'kvkk', 'acik_riza'].map((name) => form.elements[name]);
         const invalid = fields.filter((input) => !checkField(input));
         form.classList.add('was-validated');
         if (invalid.length) {
@@ -86,7 +87,8 @@
             'Takvim': read('timeline') || 'Henüz net değil',
             'Bütçe': read('budget') || 'Belirtilmedi',
             'Proje hakkında': read('message'),
-            'KVKK açık rıza': `Verildi (${new Date().toLocaleString('tr-TR')})`
+            'KVKK aydınlatma metni': 'Okundu ve anlaşıldı',
+            'Yurt dışına aktarım açık rızası': `Verildi (${new Date().toLocaleString('tr-TR')})`
         };
     }
 

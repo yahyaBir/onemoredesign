@@ -14,7 +14,7 @@ IMG_RE = re.compile(r"<img\b[^>]*>")
 A_RE = re.compile(r"<a\b[^>]*>")
 ID_RE = re.compile(r'\bid="([^"]+)"')
 LOCAL_PREFIXES = ("#", "mailto:", "tel:", "data:", "http:", "https:")
-LIVE_FORM_RECIPIENT = "hello@onemoredesign.com.tr"
+LIVE_FORM_RECIPIENT = "info@onemoredesign.com.tr"
 # Content that is fine while building the site but must be resolved before going live.
 # Reported as warnings, so they never block a build.
 LAUNCH_MARKERS = (
