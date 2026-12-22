@@ -52,6 +52,8 @@ Upload only the contents of `dist/` (Windows: use `py -3` instead of `python3`).
 - `_headers`: Netlify / Cloudflare Pages.
 - `.htaccess`: Apache hosting.
 
+Vercel does not read these files; `vercel.json` in the repository root holds its build command, output folder (`dist/`) and the same cache rules. The production branch is `master`.
+
 Both enable long-term caching for the hash-versioned CSS/JS (`?v=...`), one-year caching for fonts and one-week caching for images and videos. `.htaccess` also turns on Brotli/gzip compression; Netlify and Cloudflare compress automatically. On other hosts (Nginx, etc.), apply the same rules in the server configuration.
 
 ## Checks
